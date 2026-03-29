@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCNET - Todo Es Internet</title>
+    <style>
+        /* --- ESTILOS BASADOS EN EL MANUAL DE MARCA HCNET --- */
+        :root {
+            --bg-color: #0a090e; /* Negro profundo */
+            --text-color: #ffffff;
+            --primary-color: #621d54; /* Violeta oficial */
+            --red-color: #db1f32; /* Rojo oficial */
+            --yellow-color: #fdd022; /* Amarillo oficial */
+            --secondary-color: #16121e; /* Fondo para tarjetas */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- CABECERA --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 9, 14, 0.96);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid #20182b;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        .logo span { color: var(--yellow-color); }
+
+        nav ul { display: flex; gap: 15px; font-size: 0.95rem; }
+        nav a:hover { color: var(--yellow-color); }
+
+        .btn-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(98, 29, 84, 0.4);
+        }
+        .btn-header:hover { background-color: var(--red-color); }
+
+        /* --- SECCIÓN PRINCIPAL (HERO) --- */
+        #hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a090e 0%, #20091c 50%, #0a090e 100%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--red-color), var(--yellow-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            background: linear-gradient(45deg, var(--primary-color), var(--red-color));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(219, 31, 50, 0.3);
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(219, 31, 50, 0.5); }
+
+        /* --- ESTILOS DE SECCIONES GENERALES --- */
+        section { padding: 90px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+        .section-title span { color: var(--yellow-color); }
+
+        /* --- SECCIÓN SERVICIOS --- */
+        #servicios { background-color: var(--secondary-color); }
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .servicio-card {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #20182b;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .servicio-card:hover { transform: translateY(-5px); border-color: var(--red-color); }
+        .servicio-icon { font-size: 3rem; margin-bottom: 20px; }
+        .servicio-card h3 { font-size: 1.6rem; margin-bottom: 15px; }
+        .servicio-card p { color: #aaa; line-height: 1.6; }
+
+        .badge {
+            position: absolute;
+            top: 20px; right: -35px;
+            background-color: var(--yellow-color);
+            color: #000;
+            padding: 5px 40px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            transform: rotate(45deg);
+        }
+
+        /* --- SECCIÓN HISTORIA --- */
+        #historia { background-color: var(--bg-color); }
+        .historia-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .historia-texto { flex: 1; }
+        .historia-texto p { color: #ccc; font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; }
+        .destaque { color: var(--yellow-color); font-weight: bold; }
+
+        /* --- SECCIÓN OFICINAS Y COBRANZAS --- */
+        #oficinas { background-color: var(--secondary-color); }
+        .oficinas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .oficina-card {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        .oficina-card h3 { color: var(--yellow-color); margin-bottom: 10px; }
+        
+        .cobranzas-box {
+            background: linear-gradient(135deg, #16121e 0%, #2a1124 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #4a1c3f;
+        }
+        .cobranzas-box h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--yellow-color); }
+
+        /* --- SECCIÓN SORTEOS --- */
+        #sorteos { background-color: var(--bg-color); }
+        .sorteos-container {
+            background: linear-gradient(45deg, #20091c, #0a090e);
+            border: 2px solid var(--red-color);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(219, 31, 50, 0.15);
+        }
+        .sorteos-container h3 { font-size: 2rem; margin-bottom: 15px; }
+        .sorteos-container p { color: #ccc; font-size: 1.2rem; margin-bottom: 30px; }
+        .social-buttons { display: flex; justify-content: center; gap: 20px; }
+        .btn-social {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: white;
+            background-color: #333;
+        }
+        .btn-social.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-social.fb { background-color: #1877f2; }
+
+        /* --- SECCIÓN TRABAJÁ CON NOSOTROS (CV) --- */
+        #empleo { background-color: var(--secondary-color); text-align: center; }
+        .empleo-box { max-width: 600px; margin: 0 auto; }
+        .empleo-box p { color: #ccc; margin-bottom: 30px; font-size: 1.1rem;}
+        .btn-cv {
+            background-color: transparent;
+            border: 2px solid var(--yellow-color);
+            color: var(--yellow-color);
+            padding: 15px 35px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .btn-cv:hover { background-color: var(--yellow-color); color: #000; box-shadow: 0 0 15px rgba(253, 208, 34, 0.4); }
+
+        /* --- SECCIÓN SOPORTE (365 Días) --- */
+        #soporte {
+            padding: 70px 0;
+            background-color: var(--red-color);
+            color: white;
+            text-align: center;
+        }
+        #soporte h2 { font-size: 2.5rem; font-weight: 800; }
+        #soporte p { font-size: 1.2rem; margin: 15px 0 30px; opacity: 0.9; }
+        
+        .whatsapp-link {
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #fff;
+            color: #000;
+            padding: 15px 35px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer { padding: 40px 0; background-color: #050407; color: #666; text-align: center; border-top: 1px solid #111;}
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.85rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .historia-content { flex-direction: column; }
+            .social-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">hcnet<span>.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#oficinas">Atención</a></li>
+                    <li><a href="#sorteos">Sorteos</a></li>
+                    <li><a href="#empleo">Trabajá con nosotros</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/2314468000" target="_blank" class="btn-header">Consultas WhatsApp</a>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Todo Es <span>Internet.</span></h1>
+            <p>Descubrí el poder de estar conectado a la velocidad que tu vida o negocio necesitan.</p>
+            <a href="https://wa.me/2314468000" target="_blank" class="btn-cta">Consultar Planes Disponibles</a>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container" style="display:block;">
+            <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+            
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">⚡</div>
+                    <h3>Internet Fibra Óptica</h3>
+                    <p>Velocidad simétrica y estabilidad total para navegar, jugar en línea y disfrutar de contenido en 4K sin interrupciones.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="servicio-icon">📡</div>
+                    <h3>Internet por Aire</h3>
+                    <p>Llegamos a donde otros no pueden. Máxima cobertura inalámbrica para zonas rurales y localidades en expansión.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="badge">Próximamente</div>
+                    <div class="servicio-icon">📺</div>
+                    <h3>HCNET TV</h3>
+                    <p><strong>Lanzamiento Oficial: 1 de Mayo de 2026.</strong><br>
+                    Televisión digital de alta definición. Disponible inicialmente para Henderson, Daireaux y Bolívar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="container" style="display:block;">
+            <h2 class="section-title">Nuestra <span>Historia</span></h2>
+            <div class="historia-content">
+                <div class="historia-texto">
+                    <p>En <span class="destaque">HCNET</span>, nacimos con la convicción de que la tecnología no debe tener fronteras y que cada comunidad merece un acceso a internet de primer nivel. Empezamos como un sueño local y hoy somos el motor que impulsa la conectividad en toda la región.</p>
+                    <p>A lo largo de los años, hemos evolucionado de proveer conexiones básicas a liderar el despliegue de <span class="destaque">Fibra Óptica</span> de ultra-velocidad y soluciones por aire. Nuestra visión siempre ha sido clara: no solo vendemos megas, unimos personas, potenciamos comercios y abrimos las puertas al entretenimiento del futuro.</p>
+                    <p>Hoy seguimos creciendo, invirtiendo en infraestructura y mejorando día a día para brindarte un servicio con estándares de excelencia tecnológica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="oficinas">
+        <div class="container" style="display: block;">
+            <h2 class="section-title">Centros de Atención <span>y Cobranza</span></h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #ccc;">Para cualquier trámite o abonar tu servicio, te esperamos en nuestras sucursales o centros adheridos.</p>
+            
+            <div class="oficinas-grid">
+                <div class="oficina-card">
+                    <h3>HENDERSON</h3>
+                    <p>📍 Belgrano 220</p>
+                </div>
+                <div class="oficina-card">
+                    <h3>DAIREAUX</h3>
+                    <p>📍 Alsina 450</p>
+                </div>
+                <div class="oficina-card">
+                    <h3>BOLÍVAR</h3>
+                    <p>📍 San Martín 333</p>
+                </div>
+            </div>
+
+            <div class="cobranzas-box">
+                <h3>Otras Localidades</h3>
+                <p>Si te encontrás en <strong>Salazar, Pirovano, Urdampilleta o Herrera Vegas</strong>, recordá que podés abonar tu factura en los centros de cobranza y comercios adheridos de tu propia localidad.</p>
+                <p style="color: var(--yellow-color); font-weight: bold; margin-top: 15px;">👉 Para conocer el listado exacto de comercios de tu zona, consultale a nuestro bot de WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sorteos">
+        <div class="container" style="display: block;">
+            <h2 class="section-title">Participá en Nuestros <span>Sorteos</span></h2>
+            <div class="sorteos-container">
+                <h3>¡Ser parte de HCNET tiene premio!</h3>
+                <p>Realizamos sorteos exclusivos todos los meses para premiar la confianza de nuestros clientes. Seguinos en nuestras redes sociales oficiales para enterarte de las bases y no perderte ninguna oportunidad de ganar.</p>
+                <div class="social-buttons">
+                    <a href="https://instagram.com/TU_PERFIL_AQUI" target="_blank" class="btn-social ig">Seguinos en Instagram</a>
+                    <a href="https://facebook.com/TU_PAGINA_AQUI" target="_blank" class="btn-social fb">Seguinos en Facebook</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="empleo">
+        <div class="container" style="display:block;">
+            <h2 class="section-title">Sumate al Equipo de <span>HCNET</span></h2>
+            <div class="empleo-box">
+                <p>¿Te apasiona la tecnología, el soporte técnico o la atención al cliente? Estamos en constante crecimiento y buscando talentos que quieran formar parte de la empresa líder de internet de la región.</p>
+                <a href="mailto:rrhh@hcnet.com.ar?subject=Envío de CV - Postulación" class="btn-cv">Enviar mi CV por Correo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="soporte">
+        <div class="container" style="display: block;">
+            <h2>Soporte Técnico los 365 Días del Año</h2>
+            <p>Porque internet no descansa, nosotros tampoco. Comunicate con nuestro canal oficial y resolvé tus dudas.</p>
+            <a href="https://wa.me/2314468000" target="_blank" class="whatsapp-link">
+                💬 WhatsApp Oficial: 2314 46 8000
+            </a>
+            <p style="margin-top: 20px; font-weight: bold; font-size: 1.1rem;">📞 Línea Gratuita: 0800 266 4200</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="display: block;">
+            <p>© 2026 HCNET - Todo Es Internet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
